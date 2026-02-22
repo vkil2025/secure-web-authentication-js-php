@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secure JS + PHP Login Demo</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    label { display:block; margin-top: 10px; }
+    input { width: 100%; padding: 10px; margin-top: 6px; }
+    button { padding: 10px 14px; margin-top: 12px; cursor: pointer; }
+    #status { margin-top: 10px; font-weight: 600; }
+    .muted { color: #555; font-size: 0.95rem; }
+    code { background: #f6f6f6; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Secure JavaScript + PHP (PDO) Demo</h1>
+  <p class="muted">
+    This demo shows a secure pattern for client-side JS calling PHP endpoints that use PDO prepared statements,
+    password hashing, CSRF token validation, and hardened sessions.
+  </p>
+
+  <div class="card">
+    <h2>Register (for testing)</h2>
+    <form id="registerForm">
+      <label>Email
+        <input id="regEmail" type="email" autocomplete="email" required />
+      </label>
+      <label>Password (min 8 chars)
+        <input id="regPassword" type="password" autocomplete="new-password" minlength="8" required />
+      </label>
+      <button type="submit">Create Account</button>
+      <div id="registerStatus" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label>Email
+        <input id="email" type="email" autocomplete="email" required />
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required />
+      </label>
+      <button type="submit">Sign In</button>
+      <div id="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Notes</h2>
+    <ul class="muted">
+      <li>Server returns minimal JSON (no stack traces) to reduce information leakage.</li>
+      <li>Client writes messages using <code>textContent</code> instead of <code>innerHTML</code> to reduce XSS risk.</li>
+      <li>CSRF token is fetched from <code>/api/get_csrf.php</code> and sent in JSON for state-changing requests.</li>
+    </ul>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
